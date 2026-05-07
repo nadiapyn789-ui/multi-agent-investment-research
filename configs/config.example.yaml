@@ -1,0 +1,67 @@
+# MAIRS Configuration
+# 复制为 config.yaml 并填入您的API密钥
+
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  api_key: ""  # 或设置环境变量 MAIRS_LLM_API_KEY
+  base_url: "https://api.deepseek.com/v1"
+  temperature: 0.3
+  max_tokens: 4096
+  timeout: 60.0
+  routing_rules:
+    macro_analysis: "deepseek-chat"
+    technical_analysis: "deepseek-chat"
+    sentiment_analysis: "deepseek-chat"
+    risk_assessment: "deepseek-chat"
+    report_generation: "deepseek-chat"
+
+data_sources:
+  tushare_token: ""  # 或设置环境变量 MAIRS_TUSHARE_TOKEN
+  akshare_enabled: true
+  wind_enabled: false
+  news_api_key: ""
+
+agents:
+  orchestrator:
+    enabled: true
+    max_retries: 3
+    timeout: 300.0
+  macro:
+    enabled: true
+    max_retries: 2
+    timeout: 120.0
+  technical:
+    enabled: true
+    max_retries: 2
+    timeout: 90.0
+  sentiment:
+    enabled: true
+    max_retries: 2
+    timeout: 90.0
+  risk:
+    enabled: true
+    max_retries: 2
+    timeout: 120.0
+  knowledge:
+    enabled: true
+    max_retries: 2
+    timeout: 90.0
+  quant:
+    enabled: true
+    max_retries: 2
+    timeout: 90.0
+  portfolio:
+    enabled: true
+    max_retries: 2
+    timeout: 90.0
+
+system:
+  max_parallel_agents: 4
+  consensus_strategy: "weighted_average"
+  dag_timeout: 300.0
+  log_level: "INFO"
+  enable_tracing: true
+  redis_url: "redis://localhost:6379"
+  memory_max_size: 10000
+  episodic_memory_size: 1000
